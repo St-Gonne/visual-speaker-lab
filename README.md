@@ -1,80 +1,85 @@
 # Visual Speaker Lab
 
-**Can a call transcript show who spoke without guessing?** Our goal is a
-local tool that works across calling platforms. Start with anonymous audio
-turns. Use video to check uncertain moments. Leave a turn unknown when the
-evidence is weak.
+**The transcript got every word right. Did it credit the right person?**
 
-**Experimental.** The current runnable slice is a small,
-offline, **synthetic timeline demonstration**, written in Python's standard library.
-It does not recognize speakers, read labels, inspect video or record meetings.
+Imagine someone says “I approve the extra $50,000” during a video call.
+The screen highlights a listener just as they react. Should the meeting
+notes say that listener approved the money?
+
+Visual Speaker Lab studies one part of **meeting transcription** called
+**speaker diarization** — working out who spoke when. We want to help
+tools that already transcribe meetings decide when video can fix a speaker
+label and when it's safer to say **“speaker unknown.”**
+
+**What works today** — You can run three offline Python experiments on
+invented examples or read the results below. The demos don't record calls,
+process your files, transcribe speech or identify people. We haven't measured
+accuracy on real meetings in this public project.
+
+## Start with a question
+
+| Question | What we found in the example |
+| --- | --- |
+| [Can a highlighted video box tell us who spoke?](docs/PROGRESS.md) | Two cases look identical. The speaker differs. Waiting longer can't tell them apart. |
+| [When should we check the video?](docs/SAMPLING.md) | An audio hint helped us catch brief highlights. A 150 millisecond delay reversed the advantage. |
+| [What if audio and video both agree?](docs/AGREEMENT.md) | If the app uses sound to pick the highlighted box, the same error can show up twice. |
+| [Can more “unknown” labels make a score look better?](docs/SCORING.md) | Hiding a mistake can make a score look perfect while leaving speech unaccounted for. |
+
+The first two links describe runnable experiments. The last two are short
+worked examples you can check on paper.
 
 ## Try it in two minutes
 
-With Python 3.11 or newer, from this directory:
+With Python 3.11 or newer, open a terminal in this repository and run:
 
 ```sh
 python3 visual_speaker_lab.py --output demo-output
+```
+
+Open `demo-output/review.html` in a browser. A *turn* is a stretch of speech.
+A *cluster* groups turns that may come from the same voice. An *endpoint*
+is a video box, which might show several people. The software suggests a
+box for two turns and leaves four unknown. [Walk through all six](docs/EXAMPLE.md).
+
+The same results are in `demo-output/result.json`. To repeat the demo, pick
+a new folder name. The program keeps the first result intact.
+
+Try the two comparisons and run the tests:
+
+```sh
+python3 cue_check.py
+python3 sampling_check.py
 python3 -m unittest discover -s tests -v
 ```
 
-Open `demo-output/review.html` in a browser. `result.json` contains the authored
-inputs and results. Use a new output directory each run; existing output is refused.
-There are no packages, accounts, credentials, models, downloads or network calls.
+These commands need no additional packages, accounts, models or network access.
 
-The [six-turn walkthrough](docs/EXAMPLE.md) explains why two turns have
-candidate endpoints and four stay unknown. No actual media is included
-or analyzed. A candidate endpoint is not a person: a room tile
-can contain several people, and visual activity can disagree with audible speech.
+## Help answer one question
 
-## What a future workflow could do
+- **Use words.** [What warning would stop someone quoting the wrong person?](https://github.com/St-Gonne/visual-speaker-lab/issues/9)
+- **Use maths.** [You have 12 chances to look at a video. When would you look?](https://github.com/St-Gonne/visual-speaker-lab/issues/11)
+- **Use statistics.** [Design a fair test of whether video adds useful evidence](docs/AGREEMENT.md#what-would-change-our-minds).
+- **Use code.** [Pick an available task](docs/ISSUES.md) and read [how to contribute](CONTRIBUTING.md).
 
-1. Take an explicitly selected, locally authorized audio/video window.
-2. Verify the decoded video clock against the existing anonymous audio timeline.
-3. Observe visible endpoint cues across ordered frames; abstain on missing,
-   ambiguous or conflicting evidence.
-4. Present endpoint suggestions with evidence for human review.
+A single counterexample can change our approach. Please use invented
+scenarios only. Keep real meetings, recordings and logs out of GitHub.
 
-Actual decoding, cue extraction, model adapters, label reading, person identity,
-voice enrollment and recording authorization are future research/design work.
-The demo consumes authored intervals internally and accepts no media input.
-It is not a tool to operate on real meetings.
+**Trying this with an AI assistant?** Ask it to “Read [AGENTS.md](AGENTS.md),
+run the offline examples in a fresh folder and explain one case where the
+speaker should stay unknown. Don't publish anything.”
 
-## Try to fool the rule
+## Where we're headed
 
-Run `python3 cue_check.py`. On a separate set of six invented cases, requiring
-a visual cue to last the whole turn avoids one wrong suggestion and loses one
-correct suggestion. Both rules still fail when the wrong tile stays active.
+Our goal is to work locally across calling platforms. Start with anonymous
+audio turns, check video only where it might help, then count both the
+mistakes corrected and the new ones introduced. We would rather leave a
+short interruption unresolved than confidently assign it to the wrong person.
+[Read the plan and evaluation targets](docs/PROGRESS.md#what-we-will-try-next).
 
-[See the results and roadmap](docs/PROGRESS.md) or
-[help design a clearer warning](docs/ISSUES.md#help-without-writing-code).
-You can contribute a two-line example without installing anything.
+Sharan Tulsiani leads the project. OpenAI Codex collaborated on the
+experiments, tests and documentation. [Eljees contributed the six-turn
+walkthrough](https://github.com/St-Gonne/visual-speaker-lab/pull/7).
 
-## How often should we look?
-
-Try `python3 sampling_check.py`. With only 12 looks, should we space them
-evenly or spend more near audio alerts? A 150 ms delay reverses the result
-for brief cues. [Check the math or suggest a better sampling rule](docs/SAMPLING.md).
-
-## Contribute
-
-Small fixes and larger, bounded designs are welcome. Start with
-[CONTRIBUTING.md](CONTRIBUTING.md) and the [contributor tasks](docs/ISSUES.md).
-The queue includes newcomer tests and documentation, generated clock-validation
-fixtures, a local adapter contract, and a manual consent-gate design request.
-Consent is **not implemented**. Please propose its design and implementation in
-future PRs; do not infer unanimous consent from silence or start recording to
-collect permission. Optional voice interaction needs a separate design.
-
-## Project and license
-
-Sharan Tulsiani leads product direction. OpenAI Codex collaborated on the
-cue comparison, regression tests and research notes.
-
-The public core includes the runnable rules, authored examples, tests and
-evaluation method. They work offline without a paid service. Future hosted
-services, deployment tooling or integrations may be offered separately.
-The public code remains available under [Apache 2.0](LICENSE).
-
-The tests check synthetic behavior only. We have no public measurement of
-speaker recognition accuracy on calls. See [provenance](PROVENANCE.md).
+The public core runs independently under [Apache 2.0](LICENSE).
+Future services or integrations may be offered separately.
+[See what is included and where it came from](PROVENANCE.md).

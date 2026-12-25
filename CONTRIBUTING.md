@@ -1,7 +1,8 @@
 # Contributing
 
-You do not need an AI background. Documentation, reproducible synthetic bug
-reports, tests and focused implementations are welcome.
+You can help without writing code. A line of clearer wording, a sketch or
+a made-up example that breaks a rule can be enough. Comment on the issue
+that fits. If you use an AI assistant, give it [AGENTS.md](AGENTS.md).
 
 Read the README, then choose a task in [docs/ISSUES.md](docs/ISSUES.md). For a
 structural change, describe your approach on its issue before writing code.
@@ -12,7 +13,7 @@ Run from the repository root:
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m compileall -q visual_speaker_lab.py tests
+python3 -m compileall -q visual_speaker_lab.py cue_check.py sampling_check.py tests
 git diff --check
 ```
 
@@ -29,7 +30,7 @@ and their licenses before adoption. AI-assisted contributions are welcome when
 you understand and verify the change.
 
 No telemetry, cloud processing, automatic enrollment or real meeting capture is
-part of this candidate. Consent is future contributor work only; do not treat
+part of this project. Consent is future contributor work only; do not treat
 an issue, a command-line flag or a demo run as participant permission.
 
 Be respectful and specific. Review ideas and code without personal attacks.
