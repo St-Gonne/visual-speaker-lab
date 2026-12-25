@@ -1,9 +1,32 @@
 # Contributor task queue
 
-These are draft issue bodies for a future public repository. None has been
-posted. Proposed labels need to be created/applied by a maintainer. Small PRs
-are welcome; structural work begins with a short design on the issue. All
-verification below uses authored fixtures only.
+Check [live issues and assignments](https://github.com/St-Gonne/visual-speaker-lab/issues)
+and [open PRs](https://github.com/St-Gonne/visual-speaker-lab/pulls) before
+starting. The numbered briefs below describe existing tasks. Leave claimed
+work with its contributor.
+
+## Help without writing code
+
+**How would you warn a reviewer in 12 words?** Imagine a one-second turn.
+Tile A lights up throughout. It could be the speaker, or a listener reacting.
+The software cannot tell which. A reviewer is about to quote someone.
+
+[Open a short issue](https://github.com/St-Gonne/visual-speaker-lab/issues/new?title=Review%20wording%3A%20)
+or add to an existing wording discussion. Two lines are enough.
+
+- **Show** — the exact message you would put beside this turn.
+- **Why** — what mistake would it prevent? Would you ask for a replay?
+
+A useful answer distinguishes a visible tile from a verified person and
+makes the next action clear. Try reading it aloud without seeing the video.
+Use only this invented scene. No screenshots, names, quotes or real calls.
+
+**Prefer designing a test?** Propose a second observation that could separate
+the identical timelines in [the cue check](PROGRESS.md). Describe what it
+would show in each case and one way it might mislead us. A small table in an
+issue is enough. We can test the idea with invented numbers before adding code.
+
+## Existing issue briefs
 
 ## 1. Document the six synthetic timeline outcomes
 

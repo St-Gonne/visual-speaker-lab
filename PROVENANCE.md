@@ -1,6 +1,6 @@
 # Provenance and release scope
 
-This candidate's Python implementation, tests, documentation, templates and CI
+This public example's Python implementation, tests, documentation, templates and CI
 were newly authored for a synthetic public example. It is not an export of a
 private repository, its history or its experimental pipeline. General concepts
 are shared: anonymous turns, visual endpoints, temporal evidence and abstention.
@@ -15,8 +15,9 @@ set. CI references GitHub-maintained actions; it downloads Python for checks.
 The canonical Apache-2.0 license text is from the Apache Software Foundation:
 https://www.apache.org/licenses/LICENSE-2.0.txt
 
-Proposed license is Apache-2.0, consistent with the related public intake toolkit.
-Owner approval of release ownership and licensing is required before publication.
+The public code uses Apache-2.0. The six cases in `cue_check.py` were invented
+for this comparison. The two identical inputs with different answers are
+deliberate. No data was sampled to estimate how often either case occurs.
 Future third-party source, assets, datasets or models need their own provenance,
 license and distribution review. A model's runtime license cannot establish the
 license of its weights or datasets.
