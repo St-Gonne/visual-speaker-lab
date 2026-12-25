@@ -1,7 +1,11 @@
 # Visual Speaker Lab
 
-Explore how anonymous audio turns might be associated with visual call endpoints,
-while keeping uncertain cases unknown. The current runnable slice is a small,
+**Can a call transcript show who spoke without guessing?** Our goal is a
+local tool that works across calling platforms. Start with anonymous audio
+turns. Use video to check uncertain moments. Leave a turn unknown when the
+evidence is weak.
+
+**Experimental.** The current runnable slice is a small,
 offline, **synthetic timeline demonstration**, written in Python's standard library.
 It does not recognize speakers, read labels, inspect video or record meetings.
 
@@ -36,31 +40,35 @@ voice enrollment and recording authorization are future research/design work.
 The demo consumes authored intervals internally and accepts no media input.
 It is not a tool to operate on real meetings.
 
+## Try to fool the rule
+
+Run `python3 cue_check.py`. On a separate set of six invented cases, requiring
+a visual cue to last the whole turn avoids one wrong suggestion and loses one
+correct suggestion. Both rules still fail when the wrong tile stays active.
+
+[See the results and roadmap](docs/PROGRESS.md) or
+[help design a clearer warning](docs/ISSUES.md#help-without-writing-code).
+You can contribute a two-line example without installing anything.
+
 ## Contribute
 
 Small fixes and larger, bounded designs are welcome. Start with
-[CONTRIBUTING.md](CONTRIBUTING.md) and the [draft task queue](docs/ISSUES.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [contributor tasks](docs/ISSUES.md).
 The queue includes newcomer tests and documentation, generated clock-validation
 fixtures, a local adapter contract, and a manual consent-gate design request.
 Consent is **not implemented**. Please propose its design and implementation in
 future PRs; do not infer unanimous consent from silence or start recording to
 collect permission. Optional voice interaction needs a separate design.
 
-A useful independent run and thoughtful PRs matter more than star counts.
-If the project becomes useful to you, a star can help others find it; no growth
-or recognition accuracy is promised.
+## Project and license
 
-## Related toolkit and scope
+Sharan Tulsiani leads product direction. OpenAI Codex collaborated on the
+cue comparison, regression tests and research notes.
 
-[MeetingIntel Phone Ingest](https://github.com/St-Gonne/meetingintel-phone-ingest)
-is a separate public tool for phone-file intake and normalization. This repository
-has no runtime dependency on it and does not change its scope. Link tools at their
-explicit file boundaries rather than adding speaker processing to the intake tool.
+The public core includes the runnable rules, authored examples, tests and
+evaluation method. They work offline without a paid service. Future hosted
+services, deployment tooling or integrations may be offered separately.
+The public code remains available under [Apache 2.0](LICENSE).
 
-## Evidence and license
-
-The tests check the authored association policy and CLI behavior. They establish
-neither audiovisual alignment nor recognition accuracy on real calls. There is
-no real-call benchmark or proven visual recognition pipeline in this release.
-See [PROVENANCE.md](PROVENANCE.md) for what is included. Code is Apache-2.0;
-see [LICENSE](LICENSE). No model weights or model licenses are bundled.
+The tests check synthetic behavior only. We have no public measurement of
+speaker recognition accuracy on calls. See [provenance](PROVENANCE.md).
