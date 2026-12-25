@@ -50,6 +50,12 @@ correct suggestion. Both rules still fail when the wrong tile stays active.
 [help design a clearer warning](docs/ISSUES.md#help-without-writing-code).
 You can contribute a two-line example without installing anything.
 
+## How often should we look?
+
+Try `python3 sampling_check.py`. With only 12 looks, should we space them
+evenly or spend more near audio alerts? A 150 ms delay reverses the result
+for brief cues. [Check the math or suggest a better sampling rule](docs/SAMPLING.md).
+
 ## Contribute
 
 Small fixes and larger, bounded designs are welcome. Start with

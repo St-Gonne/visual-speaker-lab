@@ -33,6 +33,12 @@ duration threshold can separate them. Requiring more coverage also discards
 a useful brief cue. We chose the examples to expose these trade-offs. Their
 frequencies tell us nothing about typical calls or model accuracy.
 
+## Follow-up experiment
+
+[When should we look at a video frame?](SAMPLING.md) compares two ways
+to spend 12 observations and shows how a small display lag can reverse
+the result. Run `python3 sampling_check.py` to reproduce the table.
+
 ## What we will try next
 
 1. **Audio first.** Preserve anonymous turns, including short interjections.
