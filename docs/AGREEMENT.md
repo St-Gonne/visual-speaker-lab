@@ -54,6 +54,36 @@ call by call. A thousand nearby frames from one call don't give us a
 thousand independent meetings. If we check uncertain moments more often,
 we need to account for that when estimating results for the whole call.
 
+## When the sample gives the opposite answer
+
+In this [invented example from HRtech-lab](https://github.com/St-Gonne/visual-speaker-lab/discussions/16#discussioncomment-20756807),
+we draw seconds uniformly at random within each group, without replacement.
+All 100 seconds have independent reference labels. No guess changes to or
+from unknown in this example.
+
+| Audio confidence | Seconds in call | Checked | Wrong to right | Right to wrong |
+| --- | ---: | ---: | ---: | ---: |
+| High | 90 | 10 | 0 | 1 |
+| Low | 10 | 10 | 3 | 0 |
+
+The checked sample gains two correct seconds. But each checked high-confidence
+second represents nine seconds, while each low-confidence second represents
+only itself. Our estimate for the call is **3 × 1 − 1 × 9 = −6 correct seconds**.
+One observation drives that reversal. Check more high-confidence seconds
+before concluding that video hurts.
+
+For [the ten-check question](https://github.com/St-Gonne/visual-speaker-lab/issues/13),
+the budget and goal differ. If we only want the change in wrong labels,
+identical guesses contribute zero even when both are wrong. Draw ten of
+the twenty disagreements uniformly without replacement. Count each sampled
+change twice to estimate the total. A wrong guess becoming unknown removes
+an error but earns no correct answer. Report those transitions separately.
+To estimate errors left across the call, sample agreements too.
+
+If the border itself is the only evidence for a reference answer, leave
+that second unscored and report the missing duration. Keep it separate
+from a system choosing “unknown” on a second we can score.
+
 **A useful contribution:** propose a way to pick moments to check, explain
 how to score them fairly and give one situation where your method would
 fail. A tiny invented table is enough. [Check for an existing discussion](https://github.com/St-Gonne/visual-speaker-lab/issues?q=is%3Aissue+audio+video)
