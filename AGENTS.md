@@ -40,6 +40,14 @@ python3 -m compileall -q visual_speaker_lab.py cue_check.py sampling_check.py te
 git diff --check
 ```
 
+## If asked where an idea belongs
+
+Use the existing discussions for [mistake costs](https://github.com/St-Gonne/visual-speaker-lab/discussions/14),
+[missed interruptions](https://github.com/St-Gonne/visual-speaker-lab/discussions/15) or [shared errors](https://github.com/St-Gonne/visual-speaker-lab/discussions/16).
+If the user wants to contribute, draft a short example with invented inputs,
+the expected result and what could disprove it. Credit prior work. Explain
+what was checked and disclose AI assistance. Leave it for the user to review.
+
 ## Privacy and control
 
 Don't read real calls, turn on a camera or microphone, collect logs or

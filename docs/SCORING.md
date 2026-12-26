@@ -41,3 +41,5 @@ accuracy of a real system or replace the standard diarization error rate.
 An anonymous voice label is also different from a verified name.
 
 [What if a second system agrees with the first one?](AGREEMENT.md)
+
+[Which would you fix first, a missed reply or a wrong name?](https://github.com/St-Gonne/visual-speaker-lab/discussions/14) A short example in the discussion is welcome.

@@ -62,3 +62,5 @@ it could fail. Compare all three widths at both delays, including the two
 unflagged events. Report the lowest coverage across those conditions.
 Do not tune to the hidden onsets. A fresh timeline should test any promising
 idea. A worked example on paper is welcome. No private media is needed.
+
+[What clue would you look for if the first voice never stops?](https://github.com/St-Gonne/visual-speaker-lab/discussions/15) A short example in the discussion is welcome.
