@@ -54,7 +54,18 @@ python3 -m unittest discover -s tests -v
 
 These commands need no additional packages, accounts, models or network access.
 
-## Help answer one question
+## What would you do?
+
+Imagine someone says “yes” while a colleague is still talking.
+[Would you rather the notes miss it or credit the wrong person?](https://github.com/St-Gonne/visual-speaker-lab/discussions/14)
+A sentence about why is enough. Two more questions are open in [Discussions](https://github.com/St-Gonne/visual-speaker-lab/discussions).
+
+- [How would you notice the interruption if the first voice never stops?](https://github.com/St-Gonne/visual-speaker-lab/discussions/15)
+- [If the audio and the highlighted picture agree, could both be wrong?](https://github.com/St-Gonne/visual-speaker-lab/discussions/16)
+
+Use made-up situations only. No code needed.
+
+## Help with a specific task
 
 - **Use words.** [What warning would stop someone quoting the wrong person?](https://github.com/St-Gonne/visual-speaker-lab/issues/9)
 - **Use maths.** [You have 12 chances to look at a video. When would you look?](https://github.com/St-Gonne/visual-speaker-lab/issues/11)

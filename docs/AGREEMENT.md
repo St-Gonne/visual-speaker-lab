@@ -86,5 +86,4 @@ from a system choosing “unknown” on a second we can score.
 
 **A useful contribution:** propose a way to pick moments to check, explain
 how to score them fairly and give one situation where your method would
-fail. A tiny invented table is enough. [Check for an existing discussion](https://github.com/St-Gonne/visual-speaker-lab/issues?q=is%3Aissue+audio+video)
-before opening a new one. No recordings or real transcripts, please.
+fail. A tiny invented table is enough. [Join the discussion about shared mistakes](https://github.com/St-Gonne/visual-speaker-lab/discussions/16). No recordings or real transcripts, please.
