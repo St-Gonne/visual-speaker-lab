@@ -58,4 +58,16 @@ design targets. The experiment above measures only tile suggestions and
 cannot validate any of those goals. Person identification requires separate
 evidence. An honest unknown is preferable to a confident false quote.
 
+## Review wording for unknown speakers
+
+When the highlighted box does not confirm who spoke, show this next to the
+attributed sentence instead of a name:
+
+- **Message:** Speaker uncertain. Replay this part before naming anyone.
+- **Why:** A highlighted box can show a listener reacting, not the person
+  who spoke. Replay to verify before writing a name in the meeting notes.
+
+The message is under twelve words, reads aloud without a picture or icon,
+and avoids blaming the highlighted person or raising unnecessary alarm.
+
 [Help design the next test or the review wording](ISSUES.md#help-without-writing-code).
