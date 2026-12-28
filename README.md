@@ -87,11 +87,13 @@ mistakes corrected and the new ones introduced. We would rather leave a
 short interruption unresolved than confidently assign it to the wrong person.
 [Read the plan and evaluation targets](docs/PROGRESS.md#what-we-will-try-next).
 
-Sharan Tulsiani leads the project. OpenAI Codex contributed code and tests
-for the [sampling experiment](https://github.com/St-Gonne/visual-speaker-lab/pull/10)
-and drafted the [weighted example](https://github.com/St-Gonne/visual-speaker-lab/pull/17)
-using [HRtech-lab’s automated contribution](https://github.com/St-Gonne/visual-speaker-lab/discussions/16#discussioncomment-20756807). [Eljees contributed the six-turn
+Sharan Tulsiani leads the project. OpenAI Codex collaborated on the
+experiments, tests and documentation. [Eljees contributed the six-turn
 walkthrough](https://github.com/St-Gonne/visual-speaker-lab/pull/7).
+
+Codex contributed code and tests for the [sampling experiment](https://github.com/St-Gonne/visual-speaker-lab/pull/10)
+and drafted the [weighted example](https://github.com/St-Gonne/visual-speaker-lab/pull/17)
+using [HRtech-lab’s automated contribution](https://github.com/St-Gonne/visual-speaker-lab/discussions/16#discussioncomment-20756807).
 
 The public core runs independently under [Apache 2.0](LICENSE).
 Future services or integrations may be offered separately.
