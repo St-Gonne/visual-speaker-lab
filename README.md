@@ -95,6 +95,10 @@ experiments, tests and documentation, including writing the sampling
 extension and the review calculations. [Eljees contributed the six-turn
 walkthrough](https://github.com/St-Gonne/visual-speaker-lab/pull/7).
 
+Codex contributed code and tests for the [sampling experiment](https://github.com/St-Gonne/visual-speaker-lab/pull/10)
+and drafted the [weighted example](https://github.com/St-Gonne/visual-speaker-lab/pull/17)
+using [HRtech-lab’s automated contribution](https://github.com/St-Gonne/visual-speaker-lab/discussions/16#discussioncomment-20756807).
+
 The public core runs independently under [Apache 2.0](LICENSE).
 Future services or integrations may be offered separately.
 [See what is included and where it came from](PROVENANCE.md).
