@@ -21,3 +21,11 @@ deliberate. No data was sampled to estimate how often either case occurs.
 Future third-party source, assets, datasets or models need their own provenance,
 license and distribution review. A model's runtime license cannot establish the
 license of its weights or datasets.
+
+The two review calculations use only aggregate counts from 14 authored
+synthetic calls with simulated video highlights. Each row contains five
+counts, with no identifiers, media or event sequences. See
+[how the counts were produced](docs/REVIEW.md#where-the-numbers-come-from).
+The calculations reproduce the statistical summaries from those inputs.
+The timing extension uses the existing invented timeline. OpenAI Codex
+wrote these additions and ran the local checks.
