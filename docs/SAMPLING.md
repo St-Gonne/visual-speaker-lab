@@ -49,6 +49,31 @@ the slower periodic check. For 300 ms cues that gives
 targeted looks can arrive too early. A late false alert or an unrelated
 nearby look can also happen to land on a different cue.
 
+## Ten regular checks and two alerts
+
+What if we keep more checks in reserve for interruptions with no warning?
+Space ten checks 1.2 seconds apart. Choose two of the six alert positions
+uniformly in advance, then look 100 ms after each chosen alert. The script
+tries all 15 pairs and 120 starting offsets, making 1,800 schedules.
+
+| Cue length | Original | With 150 ms delay | No alert, original timing |
+| --- | ---: | ---: | ---: |
+| 100 ms | 30.2% | 8.3% | 8.3% |
+| 300 ms | 42.9% | 25.0% | 25.0% |
+| 800 ms | 74.6% | 68.3% | 66.7% |
+
+For 300 ms, an unannounced cue has a 25% chance from the regular checks.
+An accurate alert is chosen one third of the time, so coverage for each
+of the five flagged cues is 1/3 + (2/3 × 1/4) = 50%. Averaging over all
+seven gives 42.9%. With delayed video, the selected checks arrive early.
+Some schedules miss all seven. A 25% chance per cue guarantees no minimum
+number of hits in any one run.
+
+**Can a rule use alerts and still give every possible 300 ms cue at
+least a 30% chance?** Forty disjoint 300 ms intervals would already
+use all twelve checks in expectation at that minimum. What changes when
+the cue starts between those boundaries? [Try the timing challenge](https://github.com/St-Gonne/visual-speaker-lab/issues/11).
+
 ## Decision and open question
 
 Keep a periodic fallback. Before relying on alerts, measure lag and the

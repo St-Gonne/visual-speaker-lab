@@ -13,7 +13,7 @@ Run from the repository root:
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m compileall -q visual_speaker_lab.py cue_check.py sampling_check.py tests
+python3 -m compileall -q visual_speaker_lab.py cue_check.py sampling_check.py review_check.py tests
 git diff --check
 ```
 

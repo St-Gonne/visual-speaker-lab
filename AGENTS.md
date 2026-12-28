@@ -2,7 +2,7 @@
 
 This public repository studies when a meeting transcript should leave the
 speaker unknown. Preserve that option. A highlighted video box is a clue,
-never a verified identity. Keep the three offline examples easy to run.
+never a verified identity. Keep the offline examples easy to run.
 
 ## For a first visit
 
@@ -13,6 +13,7 @@ repository root. Choose a fresh output folder and leave existing work alone.
 python3 visual_speaker_lab.py --output demo-output
 python3 cue_check.py
 python3 sampling_check.py
+python3 review_check.py
 ```
 
 - The HTML demo suggests two boxes and leaves four turns unknown.
@@ -20,6 +21,7 @@ python3 sampling_check.py
 - The cue comparison shows that timing alone can suggest the wrong box.
 - The sampling experiment measures whether a look catches a visible cue.
   A hit says nothing by itself about who spoke or how much CPU time was saved.
+- The review example calculates errors from synthetic counts only.
 - docs/AGREEMENT.md and docs/SCORING.md are invented examples to work
   through on paper. Never report their numbers as measured accuracy.
 
@@ -36,7 +38,7 @@ which checks ran, any failures and what the evidence cannot show.
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m compileall -q visual_speaker_lab.py cue_check.py sampling_check.py tests
+python3 -m compileall -q visual_speaker_lab.py cue_check.py sampling_check.py review_check.py tests
 git diff --check
 ```
 
